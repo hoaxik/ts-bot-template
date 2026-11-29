@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node ."
+    "start": "node .",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [
     "discord",
