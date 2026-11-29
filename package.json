@@ -1,5 +1,5 @@
 {
-  "name": "outlaw_ticket_bot",
+  "name": "ts-bot-template",
   "version": "1.0.0",
   "main": "dist/index.js",
   "scripts": {
@@ -7,10 +7,16 @@
     "build": "tsc",
     "start": "node ."
   },
-  "keywords": [],
+  "keywords": [
+    "discord",
+    "discord.js",
+    "bot",
+    "typescript",
+    "template"
+  ],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Minimal Discord bot template in TypeScript (discord.js v14)",
   "dependencies": {
     "discord.js": "^14.15.3",
     "dotenv": "^16.4.5"
