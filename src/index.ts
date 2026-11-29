@@ -1,11 +1,16 @@
 import "dotenv/config"
-import { Client } from "discord.js"
+import { Client, Events, GatewayIntentBits } from "discord.js"
 
 const client = new Client({
-    intents: ["Guilds", "GuildMessages", "GuildMembers", "MessageContent"]
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.GuildMembers,
+        GatewayIntentBits.MessageContent,
+    ],
 })
 
-client.on("ready", (c) => {
+client.once(Events.ClientReady, (c) => {
     console.log(`Logged in as ${c.user.tag}`)
 })
 
