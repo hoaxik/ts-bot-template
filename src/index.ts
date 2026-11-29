@@ -24,3 +24,11 @@ client.login(token).catch((error: unknown) => {
     console.error("Failed to log in:", error)
     process.exit(1)
 })
+
+const shutdown = (signal: NodeJS.Signals) => {
+    console.log(`Received ${signal}, shutting down`)
+    client.destroy().finally(() => process.exit(0))
+}
+
+process.once("SIGINT", shutdown)
+process.once("SIGTERM", shutdown)
