@@ -20,4 +20,7 @@ client.once(Events.ClientReady, (c) => {
     console.log(`Logged in as ${c.user.tag}`)
 })
 
-client.login(token)
+client.login(token).catch((error: unknown) => {
+    console.error("Failed to log in:", error)
+    process.exit(1)
+})
