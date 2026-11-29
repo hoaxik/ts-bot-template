@@ -20,6 +20,14 @@ client.once(Events.ClientReady, (c) => {
     console.log(`Logged in as ${c.user.tag}`)
 })
 
+client.on(Events.Error, (error) => {
+    console.error("Client error:", error)
+})
+
+process.on("unhandledRejection", (reason) => {
+    console.error("Unhandled rejection:", reason)
+})
+
 client.login(token).catch((error: unknown) => {
     console.error("Failed to log in:", error)
     process.exit(1)
